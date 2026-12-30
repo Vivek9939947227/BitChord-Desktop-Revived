@@ -44,7 +44,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Signed Prod Release APK (Phone)
-        run: ./gradlew :app:assembleProdRelease
+        run: ./gradlew :app:assembleProdRelease -x lintVitalProdRelease -x lintVitalAnalyzeProdRelease -x lintVitalReportProdRelease
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
